@@ -1,0 +1,46 @@
+spring:
+  application:
+    name: subscription-service
+  datasource:
+    url: jdbc:h2:mem:subscriptions;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  liquibase:
+    change-log: classpath:/db/changelog/db.changelog-master.yaml
+  h2:
+    console:
+      enabled: true
+
+app:
+  subscriptions:
+    scheduler-enabled: true
+    scheduler-delay: 60000
+    reminder-days-before-end: 3
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+---
+spring:
+  config:
+    activate:
+      on-profile: postgres
+  datasource:
+    url: jdbc:postgresql://localhost:5432/subscriptions
+    username: subscriptions
+    password: subscriptions
+    driver-class-name: org.postgresql.Driver
